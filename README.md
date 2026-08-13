@@ -121,11 +121,17 @@ MIT — see [LICENSE](LICENSE).
 
 This repo includes a workflow (`.github/workflows/hugo.yml`) that builds the example site and deploys to GitHub Pages on every push to `main`.
 
-1. Create an empty repo on GitHub and push this project
-2. **Settings → Pages → Build and deployment → Source:** GitHub Actions
-3. After the first successful workflow run, the demo is at `https://hgp22.github.io/FReader/`
+The workflow uses `actions/configure-pages` with `enablement: true` to initialize Pages automatically on first run.
 
-Replace `hgp22/FReader` in links if you fork the project under another account.
+If deploy still fails with **404**:
+
+1. Open **Settings → Pages** on the repo
+2. Set **Build and deployment → Source** to **GitHub Actions**
+3. Re-run the failed workflow from the **Actions** tab
+
+Demo URL after success: **https://hgp22.github.io/FReader/**
+
+Ensure the repository is **public** (free GitHub Pages on personal accounts requires a public repo).
 
 ## Contributing
 
