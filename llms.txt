@@ -1,0 +1,19 @@
+# FReader
+
+> A distraction-free reading experience inspired by Firefox Reader View
+
+## Pages
+
+- [Home](https://hgp22.github.io/FReader/)
+- [Blog](https://hgp22.github.io/FReader/posts/)
+- [About](https://hgp22.github.io/FReader/about/)
+- [Contact](https://hgp22.github.io/FReader/contact/)
+
+## Recent posts
+- [My First Post](https://hgp22.github.io/FReader/posts/my-first-post/): An introduction to reading on FReader with Firefox Reader View–inspired controls.
+- [Building with Hugo](https://hgp22.github.io/FReader/posts/building-with-hugo/): How file-based routing makes adding content effortless.
+
+## Machine-readable
+
+- [Sitemap](https://hgp22.github.io/FReader/sitemap.xml)
+- [RSS feed](https://hgp22.github.io/FReader/index.xml)
