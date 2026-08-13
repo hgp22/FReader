@@ -119,17 +119,26 @@ MIT — see [LICENSE](LICENSE).
 
 ## GitHub Pages
 
-On every push to `main`, the workflow builds the example site and publishes it to the **`gh-pages`** branch.
+**Live demo:** https://hgp22.github.io/FReader/
 
-### One-time setup
+The workflow publishes via **GitHub Actions** (`upload-pages-artifact` + `deploy-pages`).
 
-1. **Settings → Actions → General → Workflow permissions** → **Read and write permissions** → Save
-2. **Settings → Pages → Build and deployment**
-   - **Source:** Deploy from a branch
-   - **Branch:** `gh-pages` / `/ (root)`
-3. Push to `main` (or re-run the workflow from **Actions**)
+### One-time setup (required)
 
-Demo URL: **https://hgp22.github.io/FReader/**
+GitHub Pages must be enabled once in the repository settings:
+
+1. Open **[github.com/hgp22/FReader/settings/pages](https://github.com/hgp22/FReader/settings/pages)**
+2. Under **Build and deployment**, set **Source** to **GitHub Actions**
+3. Go to **Actions** and re-run the latest **Hugo CI and GitHub Pages** workflow (or push to `main`)
+
+Also ensure **Settings → Actions → General → Workflow permissions** is set to **Read and write permissions**.
+
+### Enable from the CLI (optional)
+
+```bash
+gh auth login
+./scripts/enable-github-pages.sh
+```
 
 The repository must be **public** for free GitHub Pages on personal accounts.
 
