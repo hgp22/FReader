@@ -119,19 +119,19 @@ MIT — see [LICENSE](LICENSE).
 
 ## GitHub Pages
 
-This repo includes a workflow (`.github/workflows/hugo.yml`) that builds the example site and deploys to GitHub Pages on every push to `main`.
+On every push to `main`, the workflow builds the example site and publishes it to the **`gh-pages`** branch.
 
-The workflow uses `actions/configure-pages` with `enablement: true` to initialize Pages automatically on first run.
+### One-time setup
 
-If deploy still fails with **404**:
+1. **Settings → Actions → General → Workflow permissions** → **Read and write permissions** → Save
+2. **Settings → Pages → Build and deployment**
+   - **Source:** Deploy from a branch
+   - **Branch:** `gh-pages` / `/ (root)`
+3. Push to `main` (or re-run the workflow from **Actions**)
 
-1. Open **Settings → Pages** on the repo
-2. Set **Build and deployment → Source** to **GitHub Actions**
-3. Re-run the failed workflow from the **Actions** tab
+Demo URL: **https://hgp22.github.io/FReader/**
 
-Demo URL after success: **https://hgp22.github.io/FReader/**
-
-Ensure the repository is **public** (free GitHub Pages on personal accounts requires a public repo).
+The repository must be **public** for free GitHub Pages on personal accounts.
 
 ## Contributing
 
