@@ -121,19 +121,19 @@ MIT — see [LICENSE](LICENSE).
 
 **Live demo:** https://hgp22.github.io/FReader/
 
-The workflow publishes via **GitHub Actions** (`upload-pages-artifact` + `deploy-pages`).
+The workflow builds the example site and pushes it to the **`gh-pages`** branch.  
+GitHub Pages must be **enabled once** in the repository settings (the branch alone is not enough).
 
-### One-time setup (required)
+### Option A — Web UI (easiest)
 
-GitHub Pages must be enabled once in the repository settings:
+1. **[Settings → Pages](https://github.com/hgp22/FReader/settings/pages)**
+2. **Build and deployment → Source:** Deploy from a branch
+3. **Branch:** `gh-pages` → folder **`/ (root)`** → Save
+4. Also check **Settings → Actions → General → Workflow permissions → Read and write**
 
-1. Open **[github.com/hgp22/FReader/settings/pages](https://github.com/hgp22/FReader/settings/pages)**
-2. Under **Build and deployment**, set **Source** to **GitHub Actions**
-3. Go to **Actions** and re-run the latest **Hugo CI and GitHub Pages** workflow (or push to `main`)
+Wait 1–2 minutes, then open https://hgp22.github.io/FReader/
 
-Also ensure **Settings → Actions → General → Workflow permissions** is set to **Read and write permissions**.
-
-### Enable from the CLI (optional)
+### Option B — CLI
 
 ```bash
 gh auth login

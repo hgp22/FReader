@@ -9,15 +9,13 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
   cancel-in-progress: false
 
 jobs:
-  build:
+  ci:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -29,39 +27,39 @@ jobs:
           hugo-version: latest
           extended: true
 
-      - name: Set base URL
-        run: |
-          if [ "${{ github.event_name }}" = "push" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            echo "HUGO_BASEURL=https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/" >> "$GITHUB_ENV"
-          else
-            echo "HUGO_BASEURL=https://example.org/" >> "$GITHUB_ENV"
-          fi
-
       - name: Build example site
-        run: hugo -s exampleSite --themesDir ../themes --minify --baseURL "$HUGO_BASEURL"
+        run: hugo -s exampleSite --themesDir ../themes --minify --baseURL "https://example.org/"
 
       - name: Verify outputs
         run: |
           test -f exampleSite/public/index.html
+          test -f exampleSite/public/.nojekyll
           test -f exampleSite/public/sitemap.xml
           test -f exampleSite/public/robots.txt
           test -f exampleSite/public/llms.txt
-          test -f exampleSite/public/.nojekyll
-
-      - name: Upload Pages artifact
-        if: github.event_name != 'pull_request'
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: exampleSite/public
 
   deploy:
     if: github.event_name != 'pull_request'
-    needs: build
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    needs: ci
+    permissions:
+      contents: write
     steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Hugo
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: latest
+          extended: true
+
+      - name: Build example site
+        run: hugo -s exampleSite --themesDir ../themes --minify --baseURL "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/"
+
+      - name: Deploy to gh-pages branch
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./exampleSite/public
+          commit_message: "Deploy site"
