@@ -1,0 +1,21 @@
+# {{ site.Title }}
+
+> {{ site.Params.description }}
+
+## Pages
+
+- [Home]({{ site.BaseURL }})
+- [Blog]({{ site.BaseURL }}posts/)
+- [About]({{ site.BaseURL }}about/)
+- [Contact]({{ site.BaseURL }}contact/)
+
+## Recent posts
+
+{{- range first 10 (where site.RegularPages "Section" "posts") }}
+- [{{ .Title }}]({{ .Permalink }}): {{ .Description | default .Summary | plainify | truncate 120 }}
+{{- end }}
+
+## Machine-readable
+
+- [Sitemap]({{ site.BaseURL }}sitemap.xml)
+- [RSS feed]({{ site.BaseURL }}index.xml)

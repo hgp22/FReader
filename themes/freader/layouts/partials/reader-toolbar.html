@@ -1,0 +1,150 @@
+<div class="toolbar-container" id="toolbar-container" aria-label="Reader controls">
+  <div class="toolbar" id="reader-sidebar">
+    <ul class="reader-controls">
+      <li>
+        <button type="button" class="toolbar-button" id="sidebar-close" aria-label="Hide reader controls">
+          <svg class="toolbar-icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor">
+            <path d="M12.72 3.22a.75.75 0 1 1 1.06 1.06L9.56 8.5l4.22 4.22a.75.75 0 1 1-1.06 1.06L8.5 9.56l-4.22 4.22a.75.75 0 1 1-1.06-1.06L7.44 8.5 3.22 4.28a.75.75 0 1 1 1.06-1.06L8.5 7.44z"/>
+          </svg>
+        </button>
+      </li>
+      <li class="dropdown">
+        <button type="button" class="toolbar-button dropdown-toggle" id="type-toggle" aria-expanded="false" aria-controls="type-panel" aria-label="Text and layout">
+          <span class="toolbar-aa" aria-hidden="true"><span class="toolbar-aa-cap">A</span><span class="toolbar-aa-low">a</span></span>
+        </button>
+        <div class="dropdown-popup reader-panel reader-panel-type" id="type-panel" hidden role="dialog" aria-label="Text and layout">
+          <section class="reader-panel-section">
+            <p class="reader-panel-section-title">Text</p>
+            <div class="reader-control-row">
+              <span class="reader-control-label">Font size</span>
+              <div class="reader-font-size-buttons">
+                <button type="button" class="reader-step-btn" id="font-size-minus" aria-label="Decrease font size">−</button>
+                <button type="button" class="reader-step-btn" id="font-size-plus" aria-label="Increase font size">+</button>
+              </div>
+            </div>
+            <div class="reader-select-row">
+              <div class="reader-select-group">
+                <label class="reader-control-label" for="font-type">Font</label>
+                <select class="reader-select" id="font-type" aria-label="Font family">
+                  <option value="sans-serif">Sans</option>
+                  <option value="serif">Serif</option>
+                  <option value="monospace">Mono</option>
+                </select>
+              </div>
+              <div class="reader-select-group">
+                <label class="reader-control-label" for="font-weight">Weight</label>
+                <select class="reader-select" id="font-weight" aria-label="Font weight">
+                  <option value="light">Light</option>
+                  <option value="regular">Regular</option>
+                  <option value="bold">Bold</option>
+                </select>
+              </div>
+            </div>
+          </section>
+          <section class="reader-panel-section">
+            <p class="reader-panel-section-title">Layout</p>
+            <div class="reader-control-group">
+              <label class="reader-control-label" for="content-width">Content width</label>
+              <div class="reader-slider-row">
+                <svg class="reader-control-icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor">
+                  <path d="M2 4.5a.5.5 0 0 1 .5-.5h11a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5v-1zm0 5a.5.5 0 0 1 .5-.5h11a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5v-1z"/>
+                  <path d="M8 5.5v5M6 8h4" stroke="currentColor" stroke-width="1" fill="none"/>
+                </svg>
+                <input type="range" id="content-width" min="1" max="5" value="3" aria-label="Content width">
+              </div>
+            </div>
+            <div class="reader-control-group">
+              <label class="reader-control-label" for="line-spacing">Line spacing</label>
+              <div class="reader-slider-row">
+                <svg class="reader-control-icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor">
+                  <path d="M3 4h10M3 8h10M3 12h10" stroke="currentColor" stroke-width="1.2" fill="none"/>
+                  <path d="M14 4v8M13 5l1-1 1 1M13 11l1 1 1-1" stroke="currentColor" stroke-width="1" fill="none"/>
+                </svg>
+                <input type="range" id="line-spacing" min="1" max="5" value="4" aria-label="Line spacing">
+              </div>
+            </div>
+          </section>
+        </div>
+      </li>
+      <li class="dropdown">
+        <button type="button" class="toolbar-button dropdown-toggle colors-button" id="theme-toggle" aria-expanded="false" aria-controls="theme-panel" aria-label="Theme">
+          <svg class="toolbar-icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M3.25 1.5h9.5a.75.75 0 0 1 .75.75v2.25a.75.75 0 0 1-.75.75H3.25A.75.75 0 0 1 2.5 4.5V2.25A.75.75 0 0 1 3.25 1.5zm3.5 4h2.5a.4.4 0 0 1 .4.4v7.7a.4.4 0 0 1-.4.4h-2.5a.4.4 0 0 1-.4-.4V5.9a.4.4 0 0 1 .4-.4zM3.5 2.875h9v.75h-9z"/>
+          </svg>
+        </button>
+        <div class="dropdown-popup reader-panel reader-panel-theme" id="theme-panel" hidden role="dialog" aria-label="Theme">
+          <p class="reader-panel-title">Theme</p>
+          <div class="popup-tabs" role="tablist">
+            <button type="button" class="popup-tab" role="tab" id="tab-preset" aria-selected="true" aria-controls="panel-preset">Preset</button>
+            <button type="button" class="popup-tab" role="tab" id="tab-custom" aria-selected="false" aria-controls="panel-custom">Custom</button>
+          </div>
+          <div class="popup-tabpanel" id="panel-preset" role="tabpanel" aria-labelledby="tab-preset">
+            <div class="reader-theme-swatches" role="radiogroup" aria-label="Color theme">
+              <button type="button" class="reader-theme-swatch" data-theme="auto" aria-pressed="true" aria-label="Auto">
+                <span class="reader-swatch-auto"></span>
+              </button>
+              <button type="button" class="reader-theme-swatch" data-theme="light" aria-pressed="false" aria-label="Light">
+                <span class="reader-swatch-light"></span>
+              </button>
+              <button type="button" class="reader-theme-swatch" data-theme="sepia" aria-pressed="false" aria-label="Sepia">
+                <span class="reader-swatch-sepia"></span>
+              </button>
+              <button type="button" class="reader-theme-swatch" data-theme="dark" aria-pressed="false" aria-label="Dark">
+                <span class="reader-swatch-dark"></span>
+              </button>
+            </div>
+          </div>
+          <div class="popup-tabpanel" id="panel-custom" role="tabpanel" aria-labelledby="tab-custom" hidden>
+            <ul class="theme-custom-list">
+              <li class="theme-custom-row">
+                <span class="theme-custom-swatch" style="background:#14151a"></span>
+                <span class="theme-custom-label">Text</span>
+                <input type="color" id="custom-fg" value="#14151a" aria-label="Text color">
+              </li>
+              <li class="theme-custom-row">
+                <span class="theme-custom-swatch" style="background:#ffffff;border:1px solid #cfcfd8"></span>
+                <span class="theme-custom-label">Background</span>
+                <input type="color" id="custom-bg" value="#ffffff" aria-label="Background color">
+              </li>
+              <li class="theme-custom-row">
+                <span class="theme-custom-swatch" style="background:#0060df"></span>
+                <span class="theme-custom-label">Unvisited links</span>
+                <input type="color" id="custom-link" value="#0060df" aria-label="Unvisited link color">
+              </li>
+              <li class="theme-custom-row">
+                <span class="theme-custom-swatch" style="background:#321c64"></span>
+                <span class="theme-custom-label">Visited links</span>
+                <input type="color" id="custom-link-visited" value="#321c64" aria-label="Visited link color">
+              </li>
+              <li class="theme-custom-row">
+                <span class="theme-custom-swatch" style="background:#ffffcc"></span>
+                <span class="theme-custom-label">Read-aloud highlight</span>
+                <input type="color" id="custom-highlight" value="#ffffcc" aria-label="Read-aloud highlight color">
+              </li>
+            </ul>
+          </div>
+        </div>
+      </li>
+      <li class="dropdown">
+        <button type="button" class="toolbar-button dropdown-toggle" id="narrate-toggle" aria-expanded="false" aria-controls="narrate-panel" aria-label="Listen">
+          <svg class="toolbar-icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor">
+            <path d="M14.486 8.65V7.56a6.487 6.487 0 0 0-12.972 0v1.093A2.076 2.076 0 0 0 0 10.643v2.206c0 1.147.93 2.077 2.076 2.077h1.41a.567.567 0 0 0 .566-.567V9.133a.566.566 0 0 0-.566-.566h-.84V7.56a5.354 5.354 0 0 1 10.708 0v1.007h-.84a.567.567 0 0 0-.568.566v5.226c0 .313.254.567.568.567h1.408c1.148 0 2.078-.93 2.078-2.077v-2.207a2.078 2.078 0 0 0-1.514-1.991z"/>
+          </svg>
+        </button>
+        <div class="dropdown-popup reader-panel reader-panel-narrate" id="narrate-panel" hidden role="dialog" aria-label="Listen">
+          <p class="reader-panel-title">Listen</p>
+          <p class="reader-panel-hint">Read this page aloud using your browser.</p>
+          <div class="reader-narrate-controls">
+            <button type="button" class="reader-narrate-btn" id="narrate-play">Play</button>
+            <button type="button" class="reader-narrate-btn" id="narrate-pause" disabled>Pause</button>
+            <button type="button" class="reader-narrate-btn" id="narrate-stop" disabled>Stop</button>
+          </div>
+        </div>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<button type="button" class="reader-sidebar-reopen" id="sidebar-reopen" hidden aria-label="Show reader controls">
+  <span class="toolbar-aa" aria-hidden="true"><span class="toolbar-aa-cap">A</span><span class="toolbar-aa-low">a</span></span>
+</button>

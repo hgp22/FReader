@@ -1,0 +1,49 @@
+baseURL = 'https://example.org/'
+languageCode = 'en-us'
+title = 'FReader'
+theme = 'freader'
+enableRobotsTXT = true
+
+[permalinks]
+  posts = '/posts/:filename/'
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+
+[sitemap]
+  changefreq = 'weekly'
+  priority = 0.5
+
+[outputFormats]
+  [outputFormats.LLMS]
+    mediaType = 'text/plain'
+    baseName = 'llms'
+    isPlainText = true
+    notAlternative = true
+
+[outputs]
+  home = ['HTML', 'RSS', 'LLMS']
+
+[menu]
+  [[menu.main]]
+    name = 'Home'
+    pageRef = '/'
+    weight = 1
+  [[menu.main]]
+    name = 'Blog'
+    pageRef = '/posts/'
+    weight = 2
+  [[menu.main]]
+    name = 'About'
+    pageRef = '/about/'
+    weight = 3
+  [[menu.main]]
+    name = 'Contact'
+    pageRef = '/contact/'
+    weight = 4
+
+[params]
+  description = 'A distraction-free reading experience inspired by Firefox Reader View'
+  author = 'FReader'

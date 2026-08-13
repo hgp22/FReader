@@ -1,0 +1,24 @@
+{{ define "main" }}
+<article class="reader-article">
+  {{ partial "breadcrumbs.html" . }}
+  <header class="header reader-article-header">
+    <a class="domain" href="{{ site.BaseURL }}">{{ strings.TrimSuffix "/" (strings.TrimPrefix "https://" (strings.TrimPrefix "http://" site.BaseURL)) }}</a>
+    <h1 class="reader-title">{{ .Title }}</h1>
+    {{ with .Params.author }}
+    <p class="credits">{{ . }}</p>
+    {{ end }}
+    {{ with .Date }}
+    <time class="reader-post-date" datetime="{{ .Format "2006-01-02" }}">{{ .Format "Jan 2, 2006" }}</time>
+    {{ end }}
+    {{ with .ReadingTime }}
+    <p class="reader-estimated-time">{{ . }} min read</p>
+    {{ end }}
+    <hr class="reader-header-rule">
+  </header>
+  <div class="reader-content">
+    {{ .Content }}
+  </div>
+  {{ partial "terms.html" (dict "taxonomy" "tags" "page" .) }}
+  {{ partial "terms.html" (dict "taxonomy" "categories" "page" .) }}
+</article>
+{{ end }}

@@ -1,0 +1,19 @@
+# Hugo
+/public/
+exampleSite/public/
+/resources/_gen/
+/assets/jsconfig.json
+hugo_stats.json
+.hugo_build.lock
+
+# OS
+.DS_Store
+
+# Editor
+.idea/
+.vscode/
+*.swp
+
+# Playwright / local verification
+.playwright-mcp/
+toolbar-fix-verification.png

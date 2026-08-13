@@ -1,0 +1,21 @@
+{{- if .IsHome -}}
+{{- else -}}
+<nav class="reader-breadcrumbs" aria-label="Breadcrumb">
+  <ol class="reader-breadcrumb-list">
+    <li class="reader-breadcrumb-item">
+      <a href="{{ site.BaseURL }}">Home</a>
+    </li>
+    {{- if eq .Section "posts" -}}
+    {{- $blog := site.GetPage "/posts" -}}
+    <li class="reader-breadcrumb-item">
+      <a href="{{ if $blog }}{{ $blog.RelPermalink }}{{ else }}/posts/{{ end }}">{{ if $blog }}{{ $blog.Title }}{{ else }}Blog{{ end }}</a>
+    </li>
+    <li class="reader-breadcrumb-item" aria-current="page">{{ .Title }}</li>
+    {{- else if .IsSection -}}
+    <li class="reader-breadcrumb-item" aria-current="page">{{ .Title }}</li>
+    {{- else -}}
+    <li class="reader-breadcrumb-item" aria-current="page">{{ .Title }}</li>
+    {{- end -}}
+  </ol>
+</nav>
+{{- end -}}

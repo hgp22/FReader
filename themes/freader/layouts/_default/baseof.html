@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.LanguageCode }}" dir="{{ or site.Language.LanguageDirection `ltr` }}">
+<head>
+  {{ partial "head.html" . }}
+</head>
+<body class="reader sans-serif font-weight-regular theme-light">
+  <main class="reader-main">
+    <div class="reader-view">
+      <div class="top-anchor" aria-hidden="true"></div>
+      {{ partial "reader-toolbar.html" . }}
+      <div class="reader-page-content">
+        {{ block "main" . }}{{ end }}
+      </div>
+    </div>
+  </main>
+  <footer class="reader-footer">
+    {{ partial "footer.html" . }}
+  </footer>
+  {{ partial "head/js.html" . }}
+</body>
+</html>

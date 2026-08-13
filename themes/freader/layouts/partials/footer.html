@@ -1,0 +1,9 @@
+<footer class="reader-footer-inner">
+  <nav class="reader-footer-nav" aria-label="Site">
+    {{ partial "menu.html" (dict "menuID" "main" "page" .) }}
+    <ul class="reader-footer-meta-links">
+      <li><a href="{{ "llms.txt" | relURL }}">llms.txt</a></li>
+    </ul>
+  </nav>
+  <p class="reader-footer-copy">&copy; {{ now.Year }} {{ site.Title }}</p>
+</footer>

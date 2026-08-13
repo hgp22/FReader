@@ -1,0 +1,32 @@
+{{ define "main" }}
+<section class="reader-list">
+  {{ partial "breadcrumbs.html" . }}
+  <header class="reader-list-header">
+    <h1 class="reader-title">{{ .Title }}</h1>
+    {{ with .Content }}
+    <div class="reader-list-intro reader-content">
+      {{ . }}
+    </div>
+    {{ end }}
+  </header>
+  <ul class="reader-post-list">
+    {{ range .Pages.ByDate.Reverse }}
+    <li class="reader-post-item">
+      <a href="{{ .RelPermalink }}" class="reader-post-link">
+        <span class="reader-post-title">{{ .Title }}</span>
+        {{ with .Date }}
+        <time class="reader-post-date" datetime="{{ .Format "2006-01-02" }}">{{ .Format "Jan 2, 2006" }}</time>
+        {{ end }}
+      </a>
+      {{ with .Description }}
+      <p class="reader-post-summary">{{ . }}</p>
+      {{ else }}
+      {{ with .Summary }}
+      <p class="reader-post-summary">{{ . }}</p>
+      {{ end }}
+      {{ end }}
+    </li>
+    {{ end }}
+  </ul>
+</section>
+{{ end }}

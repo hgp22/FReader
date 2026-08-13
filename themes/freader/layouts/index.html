@@ -1,0 +1,33 @@
+{{ define "main" }}
+<section class="reader-list reader-home">
+  <header class="reader-list-header">
+    <h1 class="reader-title">{{ .Title }}</h1>
+    {{ with .Content }}
+    <div class="reader-list-intro reader-content">
+      {{ . }}
+    </div>
+    {{ end }}
+  </header>
+  {{ with site.GetPage "/posts" }}
+  <section class="reader-recent-posts">
+    <h2 class="reader-section-title">Recent posts</h2>
+    <ul class="reader-post-list">
+      {{ range first 5 .Pages.ByDate.Reverse }}
+      <li class="reader-post-item">
+        <a href="{{ .RelPermalink }}" class="reader-post-link">
+          <span class="reader-post-title">{{ .Title }}</span>
+          {{ with .Date }}
+          <time class="reader-post-date" datetime="{{ .Format "2006-01-02" }}">{{ .Format "Jan 2, 2006" }}</time>
+          {{ end }}
+        </a>
+        {{ with .Description }}
+        <p class="reader-post-summary">{{ . }}</p>
+        {{ end }}
+      </li>
+      {{ end }}
+    </ul>
+    <p class="reader-more-link"><a href="{{ .RelPermalink }}">View all posts &rarr;</a></p>
+  </section>
+  {{ end }}
+</section>
+{{ end }}

@@ -1,0 +1,11 @@
+{{ define "main" }}
+<section class="reader-list reader-not-found">
+  <header class="reader-list-header">
+    <h1 class="reader-title">Page not found</h1>
+    <div class="reader-list-intro reader-content">
+      <p>The page you are looking for does not exist or may have been moved.</p>
+      <p><a href="{{ site.BaseURL }}">Return home</a> or browse the <a href="{{ with site.GetPage "/posts" }}{{ .RelPermalink }}{{ else }}/posts/{{ end }}">blog</a>.</p>
+    </div>
+  </header>
+</section>
+{{ end }}
