@@ -4,7 +4,7 @@ Firefox Reader View–inspired theme for [Hugo](https://gohugo.io/).
 
 ## Installation
 
-See the [repository README](https://github.com/your-username/freader#installation).
+See the [repository README](https://github.com/hgp22/FReader#installation).
 
 Quick local preview from the repo root:
 

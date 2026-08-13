@@ -3,7 +3,7 @@ title: "About"
 description: "About the FReader Hugo theme and this example site."
 ---
 
-This demo site ships with the [FReader](https://github.com/your-username/freader) Hugo theme — a layout inspired by Firefox Reader View:
+This demo site ships with the [FReader](https://github.com/hgp22/FReader) Hugo theme — a layout inspired by Firefox Reader View:
 
 - Adjustable font size (up to 128px), family, and weight
 - Content width and line spacing controls

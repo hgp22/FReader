@@ -1,4 +1,4 @@
-baseURL = 'https://example.org/'
+baseURL = 'https://hgp22.github.io/FReader/'
 languageCode = 'en-us'
 title = 'FReader'
 theme = 'freader'

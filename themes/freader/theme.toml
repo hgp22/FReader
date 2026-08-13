@@ -1,14 +1,14 @@
 name = 'FReader'
 license = 'MIT'
-licenselink = 'https://github.com/your-username/freader/blob/main/LICENSE'
+licenselink = 'https://github.com/hgp22/FReader/blob/main/LICENSE'
 description = 'Firefox Reader View–inspired Hugo theme with typography controls, themes, and SEO'
 
-homepage = 'https://github.com/your-username/freader'
-demosite = 'https://example.org/'
+homepage = 'https://github.com/hgp22/FReader'
+demosite = 'https://hgp22.github.io/FReader/'
 tags = ['reader', 'minimal', 'blog', 'accessibility', 'seo']
 features = ['reader-view', 'typography-controls', 'dark-mode', 'mobile-friendly', 'json-ld']
 min_version = '0.112.0'
 
 [author]
-  name = 'FReader contributors'
-  homepage = 'https://github.com/your-username/freader'
+  name = 'hgp22'
+  homepage = 'https://github.com/hgp22'

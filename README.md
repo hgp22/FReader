@@ -7,7 +7,7 @@ Includes a small **example site** in [`exampleSite/`](exampleSite/) so you can t
 ## Preview
 
 ```bash
-git clone https://github.com/your-username/freader.git
+git clone https://github.com/hgp22/FReader.git
 cd freader
 hugo server -s exampleSite --themesDir ../themes
 ```
@@ -33,7 +33,7 @@ Open [http://localhost:1313](http://localhost:1313).
 ### Option A — Use this repo as a starter
 
 ```bash
-git clone https://github.com/your-username/freader.git my-site
+git clone https://github.com/hgp22/FReader.git my-site
 cd my-site
 # Edit exampleSite/content/ and exampleSite/hugo.toml, then:
 hugo server -s exampleSite --themesDir ../themes
@@ -50,7 +50,7 @@ Deploy the `exampleSite/public/` folder (or move `exampleSite/` to your project 
 ### Option B — Add the theme to an existing Hugo site
 
 ```bash
-git submodule add https://github.com/your-username/freader.git themes/freader
+git submodule add https://github.com/hgp22/FReader.git themes/freader
 ```
 
 In your `hugo.toml`:
@@ -123,9 +123,9 @@ This repo includes a workflow (`.github/workflows/hugo.yml`) that builds the exa
 
 1. Create an empty repo on GitHub and push this project
 2. **Settings → Pages → Build and deployment → Source:** GitHub Actions
-3. After the first successful workflow run, the demo is at `https://YOUR-USERNAME.github.io/REPO-NAME/`
+3. After the first successful workflow run, the demo is at `https://hgp22.github.io/FReader/`
 
-Replace `YOUR-USERNAME` and `REPO-NAME` in README links and `themes/freader/theme.toml` with your GitHub details.
+Replace `hgp22/FReader` in links if you fork the project under another account.
 
 ## Contributing
 
